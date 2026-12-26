@@ -89,16 +89,18 @@ export class OidcLoginService {
     );
 
     const idTokenClaims = tokenSet.claims();
+    // The address picks the account, so it and its verification must come from the same answer.
     // userinfo() rejects an answer whose subject differs from the ID token's.
     const claims =
-      typeof idTokenClaims.email === 'string'
+      typeof idTokenClaims.email === 'string' &&
+      idTokenClaims.email_verified !== undefined
         ? idTokenClaims
-        : { ...idTokenClaims, ...(await client.userinfo(tokenSet)) };
+        : await client.userinfo(tokenSet);
 
     if (
       typeof claims.email !== 'string' ||
       !claims.email.includes('@') ||
-      claims.email_verified === false
+      claims.email_verified !== true
     ) {
       throw new AuthException(
         'The identity provider sent no verified email address',

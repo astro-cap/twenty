@@ -20,6 +20,7 @@ describe('OidcLoginService', () => {
   let keys: KeyPairKeyObjectResult;
   let tokenRequest: URLSearchParams;
   let claims: Record<string, unknown>;
+  let userinfo: Record<string, unknown>;
   let discoveryFails = false;
   let service: OidcLoginService;
 
@@ -51,7 +52,7 @@ describe('OidcLoginService', () => {
         });
       }
       if (request.url === '/userinfo') {
-        return send({ sub: 'user-1', email: 'from-userinfo@example.com' });
+        return send({ sub: 'user-1', ...userinfo });
       }
 
       let body = '';
@@ -87,6 +88,7 @@ describe('OidcLoginService', () => {
 
   beforeEach(() => {
     discoveryFails = false;
+    userinfo = { email: 'from-userinfo@example.com', email_verified: true };
     const config: Record<string, unknown> = {
       AUTH_OIDC_LOGIN_ENABLED: true,
       AUTH_OIDC_LOGIN_ISSUER_URL: issuer,
@@ -124,6 +126,7 @@ describe('OidcLoginService', () => {
   it('should return the profile and send the PKCE verifier', async () => {
     const { transaction } = await start({
       email: 'li@example.com',
+      email_verified: true,
       given_name: 'Li',
     });
 
@@ -149,6 +152,41 @@ describe('OidcLoginService', () => {
     const { transaction } = await start({
       email: 'li@example.com',
       email_verified: false,
+    });
+
+    await expect(
+      service.finish({ code: 'c', state: transaction.state }, transaction),
+    ).rejects.toThrow('no verified email');
+  });
+
+  it('should not combine an address and its verification from two answers', async () => {
+    const { transaction } = await start({ email: 'li@example.com' });
+
+    await expect(
+      service.finish({ code: 'c', state: transaction.state }, transaction),
+    ).resolves.toMatchObject({ email: 'from-userinfo@example.com' });
+  });
+
+  it.each([
+    ['the ID token', { email: 'li@example.com' }, {}],
+    ['userinfo', {}, { email: 'li@example.com' }],
+    ['both', { email: 'li@example.com' }, { email: 'li@example.com' }],
+  ])(
+    'should reject an email without email_verified in %s',
+    async (_source, idTokenClaims, userinfoClaims) => {
+      const { transaction } = await start(idTokenClaims);
+
+      userinfo = userinfoClaims;
+      await expect(
+        service.finish({ code: 'c', state: transaction.state }, transaction),
+      ).rejects.toThrow('no verified email');
+    },
+  );
+
+  it('should reject a verification that is not the boolean true', async () => {
+    const { transaction } = await start({
+      email: 'li@example.com',
+      email_verified: 'true',
     });
 
     await expect(
