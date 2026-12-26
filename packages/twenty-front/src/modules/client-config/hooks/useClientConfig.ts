@@ -5,6 +5,7 @@ import { apiConfigState } from '@/client-config/states/apiConfigState';
 import { onboardingConfigState } from '@/client-config/states/onboardingConfigState';
 import { appVersionState } from '@/client-config/states/appVersionState';
 import { authProvidersState } from '@/client-config/states/authProvidersState';
+import { oidcLoginLabelState } from '@/client-config/states/oidcLoginLabelState';
 import { billingState } from '@/client-config/states/billingState';
 import { calendarBookingPageIdState } from '@/client-config/states/calendarBookingPageIdState';
 import { canManageFeatureFlagsState } from '@/client-config/states/canManageFeatureFlagsState';
@@ -56,6 +57,7 @@ export const useClientConfig = (): UseClientConfigResult => {
   const setIsAnalyticsEnabled = useSetAtomState(isAnalyticsEnabledState);
   const setDomainConfiguration = useSetAtomState(domainConfigurationState);
   const setAuthProviders = useSetAtomState(authProvidersState);
+  const setOidcLoginLabel = useSetAtomState(oidcLoginLabelState);
   const setAiModels = useSetAtomState(aiModelsState);
   const setAiEvaluationModels = useSetAtomState(aiEvaluationModelsState);
   const setAiModelTiers = useSetAtomState(aiModelTiersState);
@@ -176,6 +178,7 @@ export const useClientConfig = (): UseClientConfigResult => {
           error: undefined,
         }));
         setAppVersion(clientConfig.appVersion);
+        setOidcLoginLabel(clientConfig.oidcLoginLabel);
         setAuthProviders({
           google: clientConfig.authProviders.google,
           microsoft: clientConfig.authProviders.microsoft,
@@ -279,6 +282,7 @@ export const useClientConfig = (): UseClientConfigResult => {
       setOnboardingConfig,
       setAppVersion,
       setAuthProviders,
+      setOidcLoginLabel,
       setBilling,
       setCalendarBookingPageId,
       setCanManageFeatureFlags,

@@ -354,6 +354,9 @@ export class ClientConfig {
   @Field(() => AuthProvidersDTO, { nullable: false })
   authProviders: AuthProvidersDTO;
 
+  @Field(() => String, { nullable: true })
+  oidcLoginLabel?: string;
+
   @Field(() => Billing, { nullable: false })
   billing: Billing;
 

@@ -22,6 +22,7 @@ export type ClientConfig = {
   analyticsEnabled: boolean;
   api: ApiConfig;
   authProviders: AuthProviders;
+  oidcLoginLabel?: string;
   billing: Billing;
   calendarBookingPageId?: string;
   isCompanyEnrichmentEnabled: boolean;

@@ -1119,7 +1119,10 @@ export class AuthService {
       returnToPath,
       action,
     }: MicrosoftRequest['user'] | GoogleRequest['user'],
-    authProvider: AuthProviderEnum.Google | AuthProviderEnum.Microsoft,
+    authProvider:
+      | AuthProviderEnum.Google
+      | AuthProviderEnum.Microsoft
+      | AuthProviderEnum.SSO,
   ): Promise<string> {
     const email = rawEmail.toLowerCase();
 

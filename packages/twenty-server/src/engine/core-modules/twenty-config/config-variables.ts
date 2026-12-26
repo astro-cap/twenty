@@ -282,6 +282,62 @@ export class ConfigVariables {
   ALLOW_REQUESTS_TO_TWENTY_ICONS = true;
 
   @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_LOGIN,
+    description: 'Enable or disable sign-in with one OpenID Connect provider',
+    type: ConfigVariableType.BOOLEAN,
+  })
+  @IsOptional()
+  AUTH_OIDC_LOGIN_ENABLED = false;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_LOGIN,
+    isSensitive: false,
+    description: 'Provider name on the sign-in button',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  AUTH_OIDC_LOGIN_LABEL = 'OpenID Connect';
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_LOGIN,
+    isSensitive: false,
+    description: 'Issuer URL of the OpenID Connect provider',
+    type: ConfigVariableType.STRING,
+  })
+  @IsUrl({ require_tld: false, require_protocol: true })
+  @ValidateIf((env) => env.AUTH_OIDC_LOGIN_ENABLED)
+  AUTH_OIDC_LOGIN_ISSUER_URL: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_LOGIN,
+    isSensitive: false,
+    description: 'Client ID at the OpenID Connect provider',
+    type: ConfigVariableType.STRING,
+  })
+  @ValidateIf((env) => env.AUTH_OIDC_LOGIN_ENABLED)
+  AUTH_OIDC_LOGIN_CLIENT_ID: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_LOGIN,
+    isSensitive: true,
+    description: 'Client secret at the OpenID Connect provider',
+    type: ConfigVariableType.STRING,
+  })
+  @ValidateIf((env) => env.AUTH_OIDC_LOGIN_ENABLED)
+  AUTH_OIDC_LOGIN_CLIENT_SECRET: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_LOGIN,
+    isSensitive: false,
+    description:
+      'Callback URL: the server URL followed by /auth/oidc-login/redirect',
+    type: ConfigVariableType.STRING,
+  })
+  @IsUrl({ require_tld: false, require_protocol: true })
+  @ValidateIf((env) => env.AUTH_OIDC_LOGIN_ENABLED)
+  AUTH_OIDC_LOGIN_CALLBACK_URL: string;
+
+  @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.MICROSOFT_AUTH,
     description: 'Enable or disable Microsoft authentication',
     type: ConfigVariableType.BOOLEAN,

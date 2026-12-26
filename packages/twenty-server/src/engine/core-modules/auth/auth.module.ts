@@ -17,6 +17,8 @@ import { GoogleAPIsAuthController } from 'src/engine/core-modules/auth/controlle
 import { GoogleAuthController } from 'src/engine/core-modules/auth/controllers/google-auth.controller';
 import { MicrosoftAPIsAuthController } from 'src/engine/core-modules/auth/controllers/microsoft-apis-auth.controller';
 import { MicrosoftAuthController } from 'src/engine/core-modules/auth/controllers/microsoft-auth.controller';
+import { OidcLoginController } from 'src/engine/core-modules/auth/controllers/oidc-login.controller';
+import { OidcLoginService } from 'src/engine/core-modules/auth/services/oidc-login.service';
 import { OAuthPropagatorController } from 'src/engine/core-modules/auth/controllers/oauth-propagator.controller';
 import { SsoAuthController } from 'src/engine/core-modules/auth/controllers/sso-auth.controller';
 import { AuthSsoService } from 'src/engine/core-modules/auth/services/auth-sso.service';
@@ -136,6 +138,7 @@ import { AuthService } from './services/auth.service';
   controllers: [
     GoogleAuthController,
     MicrosoftAuthController,
+    OidcLoginController,
     GoogleAPIsAuthController,
     MicrosoftAPIsAuthController,
     OAuthPropagatorController,
@@ -163,6 +166,7 @@ import { AuthService } from './services/auth.service';
     UpdateConnectedAccountOnReconnectService,
     TransientTokenService,
     AuthSsoService,
+    OidcLoginService,
   ],
   exports: [
     TokenModule,

@@ -614,6 +614,13 @@ export const useAuth = () => {
     [buildRedirectUrl, redirect],
   );
 
+  const handleOidcLogin = useCallback(
+    (params: { workspaceInviteHash?: string; action: string }) => {
+      redirect(buildRedirectUrl('/auth/oidc-login', params));
+    },
+    [buildRedirectUrl, redirect],
+  );
+
   const handleGetAuthTokensFromOTP = useCallback(
     async (otp: string, loginToken: string, captchaToken?: string) => {
       const getAuthTokensFromOtpResult = await getAuthTokensFromOtp({
@@ -702,6 +709,7 @@ export const useAuth = () => {
     signInWithCredentials: handleCredentialsSignIn,
     signInWithGoogle: handleGoogleLogin,
     signInWithMicrosoft: handleMicrosoftLogin,
+    signInWithOidcLogin: handleOidcLogin,
     getAuthTokensFromOTP: handleGetAuthTokensFromOTP,
     getAuthTokensFromTwoFactorAuthenticationRecoveryCode:
       handleGetAuthTokensFromTwoFactorAuthenticationRecoveryCode,

@@ -2,6 +2,7 @@ import { StyledOnboardingContentContainer } from '@/auth/components/StyledOnboar
 import { SignInUpWithCredentials } from '@/auth/sign-in-up/components/internal/SignInUpWithCredentials';
 import { SignInUpWithGoogle } from '@/auth/sign-in-up/components/internal/SignInUpWithGoogle';
 import { SignInUpWithMicrosoft } from '@/auth/sign-in-up/components/internal/SignInUpWithMicrosoft';
+import { SignInUpWithOidcLogin } from '@/auth/sign-in-up/components/internal/SignInUpWithOidcLogin';
 import { SignInUpWithSso } from '@/auth/sign-in-up/components/internal/SignInUpWithSso';
 import { useHandleResetPassword } from '@/auth/sign-in-up/hooks/useHandleResetPassword';
 import { useSignInUp } from '@/auth/sign-in-up/hooks/useSignInUp';
@@ -9,6 +10,7 @@ import { useSignInUpForm } from '@/auth/sign-in-up/hooks/useSignInUpForm';
 import { useWorkspaceBypass } from '@/auth/sign-in-up/hooks/useWorkspaceBypass';
 import { SignInUpStep } from '@/auth/states/signInUpStepState';
 import { SignInUpMode } from '@/auth/types/SignInUpMode';
+import { oidcLoginLabelState } from '@/client-config/states/oidcLoginLabelState';
 import { workspaceAuthBypassProvidersState } from '@/workspace/states/workspaceAuthBypassProvidersState';
 import { workspaceAuthProvidersState } from '@/workspace/states/workspaceAuthProvidersState';
 import { Trans } from '@lingui/react/macro';
@@ -23,6 +25,7 @@ export const SignInUpWorkspaceScopeForm = () => {
   const workspaceAuthBypassProviders = useAtomStateValue(
     workspaceAuthBypassProvidersState,
   );
+  const oidcLoginLabel = useAtomStateValue(oidcLoginLabelState);
   const { shouldOfferBypass, shouldUseBypass } = useWorkspaceBypass();
 
   const { form } = useSignInUpForm();
@@ -46,6 +49,8 @@ export const SignInUpWorkspaceScopeForm = () => {
   return (
     <>
       <StyledOnboardingContentContainer>
+        {oidcLoginLabel && <SignInUpWithOidcLogin label={oidcLoginLabel} />}
+
         {providers.google && <SignInUpWithGoogle action="join-workspace" />}
 
         {providers.microsoft && (
@@ -54,7 +59,8 @@ export const SignInUpWorkspaceScopeForm = () => {
 
         {providers.sso.length > 0 && <SignInUpWithSso />}
 
-        {(providers.google ||
+        {(oidcLoginLabel ||
+          providers.google ||
           providers.microsoft ||
           providers.sso.length > 0) &&
         providers.password ? (

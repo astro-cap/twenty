@@ -214,6 +214,9 @@ export class ClientConfigService {
         microsoft: this.twentyConfigService.get('AUTH_MICROSOFT_ENABLED'),
         sso: [],
       },
+      oidcLoginLabel: this.twentyConfigService.get('AUTH_OIDC_LOGIN_ENABLED')
+        ? this.twentyConfigService.get('AUTH_OIDC_LOGIN_LABEL')
+        : undefined,
       signInPrefilled: this.twentyConfigService.get('SIGN_IN_PREFILLED'),
       isMultiWorkspaceEnabled: this.twentyConfigService.get(
         'IS_MULTIWORKSPACE_ENABLED',
