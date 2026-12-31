@@ -738,7 +738,7 @@ export const CurrencyFieldWidget: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    expect(await canvas.findByText('5m')).toBeVisible();
+    expect(await canvas.findByText('500万')).toBeVisible();
   },
 };
 
@@ -1118,7 +1118,7 @@ export const NestedCurrencyPickerKeepsFieldOpen: Story = {
     const body = within(canvasElement.ownerDocument.body);
     const outsideButton = canvas.getByRole('button', { name: 'Outside field' });
 
-    await userEvent.click(await canvas.findByText('5m'));
+    await userEvent.click(await canvas.findByText('500万'));
     const amountInput = await body.findByPlaceholderText('Currency');
     await userEvent.clear(amountInput);
     await userEvent.type(amountInput, '6000000');
@@ -1148,6 +1148,6 @@ export const NestedCurrencyPickerKeepsFieldOpen: Story = {
         body.queryByRole('button', { name: 'Currency: USD' }),
       ).not.toBeInTheDocument();
     });
-    await expect(canvas.getByText('5m')).toBeVisible();
+    await expect(canvas.getByText('500万')).toBeVisible();
   },
 };

@@ -91,7 +91,7 @@ export const SumOfAmounts: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    expect(await canvas.findByText('1.5k')).toBeVisible();
+    expect(await canvas.findByText('1,500')).toBeVisible();
   },
 };
 

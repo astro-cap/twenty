@@ -387,13 +387,13 @@ describe('formatDimensionValue', () => {
 
     it('should format number with short number format', () => {
       const result = formatDimensionValue({
-        value: 1500,
+        value: 15000,
         fieldMetadata: numberFieldMetadata,
         userTimezone,
         firstDayOfTheWeek,
       });
 
-      expect(result).toBe('1.5k');
+      expect(result).toBe('1.5万');
     });
 
     it('should handle string number value', () => {
@@ -404,7 +404,7 @@ describe('formatDimensionValue', () => {
         firstDayOfTheWeek,
       });
 
-      expect(result).toBe('2k');
+      expect(result).toBe('2,000');
     });
 
     it('should return string for NaN value', () => {
@@ -437,13 +437,13 @@ describe('formatDimensionValue', () => {
 
     it('should format currency amount value', () => {
       const result = formatDimensionValue({
-        value: 1500,
+        value: 15000,
         fieldMetadata: currencyFieldMetadata,
         userTimezone,
         firstDayOfTheWeek,
       });
 
-      expect(result).toBe('1.5k');
+      expect(result).toBe('1.5万');
     });
 
     it('should return currency code as-is for currencyCode subfield', () => {

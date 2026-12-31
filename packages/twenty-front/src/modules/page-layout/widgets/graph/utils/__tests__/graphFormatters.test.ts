@@ -64,16 +64,16 @@ describe('formatGraphValue', () => {
   });
 
   describe('shortNumber display type', () => {
-    it('should format large numbers with K suffix', () => {
+    it('should show numbers below 10,000 in full', () => {
       const result = formatGraphValue(1500, { displayType: 'shortNumber' });
 
-      expect(result).toBeDefined();
+      expect(result).toBe('1,500');
     });
 
-    it('should format very large numbers with M suffix', () => {
+    it('should show numbers from 10,000 in 万', () => {
       const result = formatGraphValue(1500000, { displayType: 'shortNumber' });
 
-      expect(result).toBeDefined();
+      expect(result).toBe('150万');
     });
 
     it('should apply prefix to short numbers', () => {
@@ -85,10 +85,13 @@ describe('formatGraphValue', () => {
       expect(result).toContain('$');
     });
 
-    it('should handle negative short numbers', () => {
-      const result = formatGraphValue(-2500, { displayType: 'shortNumber' });
+    it('should put the sign before the prefix of negative short numbers', () => {
+      const result = formatGraphValue(-25000, {
+        displayType: 'shortNumber',
+        prefix: '¥',
+      });
 
-      expect(result).toContain('-');
+      expect(result).toBe('-¥2.5万');
     });
   });
 
@@ -220,7 +223,7 @@ describe('formatGraphValue', () => {
         formatNumberFn: germanFormatNumberFn,
       });
 
-      expect(result).toBe('1.2m');
+      expect(result).toBe('123.5万');
     });
   });
 });
